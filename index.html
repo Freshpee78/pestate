@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NestFinder Real Estate</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+
+  <nav class="navbar">
+    <div class="logo">🏠 NestFinder</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#properties">Properties</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Find Your <span>Dream Home</span></h1>
+      <p>Browse thousands of premium properties across the country. Your perfect home is just one search away.</p>
+
+  <!-- SEARCH BAR -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search by city, neighborhood..." />
+    <select id="typeFilter">
+      <option value="all">All Types</option>
+      <option value="house">House</option>
+      <option value="apartment">Apartment</option>
+      <option value="villa">Villa</option>
+    </select>
+    <button onclick="filterProperties()">Search</button>
+  </div>
+</div>
+
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+
+  <section class="stats">
+    <div class="stat">
+      <h2>1,200+</h2>
+      <p>Properties Listed</p>
+    </div>
+    <div class="stat">
+      <h2>850+</h2>
+      <p>Happy Clients</p>
+    </div>
+    <div class="stat">
+      <h2>15+</h2>
+      <p>Years Experience</p>
+    </div>
+    <div class="stat">
+      <h2>30+</h2>
+      <p>Cities Covered</p>
+    </div>
+  </section>
+
+  <!-- ===== PROPERTIES SECTION ===== -->
+
+  <section class="properties-section" id="properties">
+    <h2 class="section-title">Featured Properties</h2>
+    <p class="section-sub">Hand-picked listings just for you</p>
+
+
+<!-- FILTER BUTTONS -->
+<div class="filter-buttons">
+  <button class="filter-btn active" onclick="showCategory('all', this)">All</button>
+  <button class="filter-btn" onclick="showCategory('house', this)">Houses</button>
+  <button class="filter-btn" onclick="showCategory('apartment', this)">Apartments</button>
+  <button class="filter-btn" onclick="showCategory('villa', this)">Villas</button>
+</div>
+
+<!-- PROPERTY CARDS -->
+<div class="cards-grid" id="cardsGrid">
+
+  <div class="card" data-type="house">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&h=250&fit=crop" alt="House" />
+      <span class="badge">For Sale</span>
+    </div>
+    <div class="card-info">
+      <h3>Modern Family House</h3>
+      <p class="location">📍 Austin, Texas</p>
+      <p class="price">$480,000</p>
+      <div class="features">
+        <span>🛏 4 Beds</span>
+        <span>🚿 3 Baths</span>
+        <span>📐 2,100 sqft</span>
+      </div>
+      <button class="view-btn" onclick="openModal('Modern Family House', '$480,000', 'Austin, Texas', '4 Beds | 3 Baths | 2,100 sqft', 'A beautiful modern house with open kitchen, large backyard, and two-car garage. Perfect for growing families.')">View Details</button>
+    </div>
+  </div>
+
+  <div class="card" data-type="apartment">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=250&fit=crop" alt="Apartment" />
+      <span class="badge for-rent">For Rent</span>
+    </div>
+    <div class="card-info">
+      <h3>Luxury City Apartment</h3>
+      <p class="location">📍 New York, NY</p>
+      <p class="price">$3,200/mo</p>
+      <div class="features">
+        <span>🛏 2 Beds</span>
+        <span>🚿 2 Baths</span>
+        <span>📐 950 sqft</span>
+      </div>
+      <button class="view-btn" onclick="openModal('Luxury City Apartment', '$3,200/mo', 'New York, NY', '2 Beds | 2 Baths | 950 sqft', 'High-rise apartment with stunning city views, modern finishes, gym and concierge access included.')">View Details</button>
+    </div>
+  </div>
+
+  <div class="card" data-type="villa">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=250&fit=crop" alt="Villa" />
+      <span class="badge">For Sale</span>
+    </div>
+    <div class="card-info">
+      <h3>Coastal Dream Villa</h3>
+      <p class="location">📍 Miami, Florida</p>
+      <p class="price">$1,250,000</p>
+      <div class="features">
+        <span>🛏 5 Beds</span>
+        <span>🚿 4 Baths</span>
+        <span>📐 4,500 sqft</span>
+      </div>
+      <button class="view-btn" onclick="openModal('Coastal Dream Villa', '$1,250,000', 'Miami, Florida', '5 Beds | 4 Baths | 4,500 sqft', 'Stunning beachfront villa with private pool, panoramic ocean views, and luxury finishes throughout.')">View Details</button>
+    </div>
+  </div>
+
+  <div class="card" data-type="house">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=400&h=250&fit=crop" alt="House" />
+      <span class="badge for-rent">For Rent</span>
+    </div>
+    <div class="card-info">
+      <h3>Cozy Suburban Home</h3>
+      <p class="location">📍 Denver, Colorado</p>
+      <p class="price">$2,800/mo</p>
+      <div class="features">
+        <span>🛏 3 Beds</span>
+        <span>🚿 2 Baths</span>
+        <span>📐 1,600 sqft</span>
+      </div>
+      <button class="view-btn" onclick="openModal('Cozy Suburban Home', '$2,800/mo', 'Denver, Colorado', '3 Beds | 2 Baths | 1,600 sqft', 'Charming home in a quiet neighborhood, close to schools and parks. Includes a large front yard and attached garage.')">View Details</button>
+    </div>
+  </div>
+
+  <div class="card" data-type="apartment">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&h=250&fit=crop" alt="Apartment" />
+      <span class="badge">For Sale</span>
+    </div>
+    <div class="card-info">
+      <h3>Downtown Studio Loft</h3>
+      <p class="location">📍 Chicago, Illinois</p>
+      <p class="price">$220,000</p>
+      <div class="features">
+        <span>🛏 1 Bed</span>
+        <span>🚿 1 Bath</span>
+        <span>📐 600 sqft</span>
+      </div>
+      <button class="view-btn" onclick="openModal('Downtown Studio Loft', '$220,000', 'Chicago, Illinois', '1 Bed | 1 Bath | 600 sqft', 'Stylish studio loft in the heart of downtown Chicago. Exposed brick, hardwood floors, and rooftop access.')">View Details</button>
+    </div>
+  </div>
+
+  <div class="card" data-type="villa">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Villa" />
+      <span class="badge">For Sale</span>
+    </div>
+    <div class="card-info">
+      <h3>Hilltop Estate Villa</h3>
+      <p class="location">📍 Los Angeles, CA</p>
+      <p class="price">$2,800,000</p>
+      <div class="features">
+        <span>🛏 6 Beds</span>
+        <span>🚿 5 Baths</span>
+        <span>📐 6,200 sqft</span>
+      </div>
+      <button class="view-btn" onclick="openModal('Hilltop Estate Villa', '$2,800,000', 'Los Angeles, CA', '6 Beds | 5 Baths | 6,200 sqft', 'Breathtaking hilltop villa with infinity pool, home theater, chef kitchen, and sweeping city views.')">View Details</button>
+    </div>
+  </div>
+
+</div>
+
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+
+  <section class="about-section" id="about">
+    <div class="about-text">
+      <h2>Why Choose NestFinder?</h2>
+      <p>We are a trusted real estate agency with over 15 years of experience helping families and investors find their perfect property. Our team of expert agents is here to guide you every step of the way.</p>
+      <ul class="about-list">
+        <li>✅ Verified listings only</li>
+        <li>✅ Transparent pricing, no hidden fees</li>
+        <li>✅ Dedicated personal agent support</li>
+        <li>✅ Legal & paperwork assistance</li>
+      </ul>
+    </div>
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&h=400&fit=crop" alt="About us"/>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+
+  <section class="contact-section" id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-sub">Fill out the form and an agent will contact you shortly</p>
+
+<form class="contact-form" onsubmit="submitForm(event)">
+  <input type="text" id="name" placeholder="Your Full Name" required />
+  <input type="email" id="email" placeholder="Your Email Address" required />
+  <input type="tel" id="phone" placeholder="Your Phone Number" />
+  <select id="interest">
+    <option value="">I'm interested in...</option>
+    <option value="buy">Buying a Property</option>
+    <option value="rent">Renting a Property</option>
+    <option value="sell">Selling My Property</option>
+  </select>
+  <textarea id="message" rows="5" placeholder="Your Message..."></textarea>
+  <button type="submit">Send Message</button>
+</form>
+
+<div id="formSuccess" class="form-success" style="display:none;">
+  ✅ Thank you! We'll be in touch soon.
+</div>
+
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>🏠 NestFinder</h3>
+        <p>Making the home buying journey simple, transparent, and joyful since 2009.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📞 +1 (800) 123-4567</p>
+        <p>✉️ hello@nestfinder.com</p>
+        <p>📍 123 Realty Ave, New York</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 NestFinder. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL POPUP ===== -->
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalPrice" class="modal-price"></p>
+      <p id="modalLocation" class="modal-location"></p>
+      <p id="modalFeatures" class="modal-features"></p>
+      <p id="modalDesc"></p>
+      <button class="view-btn" style="margin-top:15px;" onclick="closeModal()">Schedule a Visit</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
